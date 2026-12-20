@@ -1,4 +1,4 @@
--- Eleven SQL/MySQL reporting examples on fictional sample data.
+-- Twelve SQL/MySQL reporting examples on fictional sample data.
 -- Run sample-data.sql first. Every person, coach, program, email address,
 -- and payment in the sample data is made up.
 --
@@ -6,7 +6,7 @@
 -- subqueries instead of common table expressions and do not use window
 -- functions, because those features were added in MySQL 8.0.
 --
--- Reports 1-5 are the original foundation reports. Reports 6-11 add
+-- Reports 1-5 are the original foundation reports. Reports 6-12 add
 -- conditional counts, a five-table join, a WHERE IN subquery, a combined
 -- data-quality list, revenue by coach, and a top-five report.
 
@@ -390,3 +390,24 @@ INNER JOIN payments AS pay
 GROUP BY m.member_id, m.full_name
 ORDER BY total_paid DESC, m.full_name ASC, m.member_id ASC
 LIMIT 5;
+
+-- Report 12: Payment status label with CASE WHEN.
+-- This sample report gives each payment one simple status label.
+-- CASE WHEN checks the amount first. A missing amount, or an amount
+-- of zero or less, needs checking. A positive amount with no linked
+-- registration also needs checking. Other payments are recorded.
+-- These labels are only for this fictional sample data.
+SELECT
+  pay.payment_id,
+  m.full_name AS member_name,
+  pay.amount,
+  pay.paid_date,
+  CASE
+    WHEN pay.amount IS NULL OR pay.amount <= 0 THEN 'Check amount'
+    WHEN pay.registration_id IS NULL THEN 'Check registration'
+    ELSE 'Recorded'
+  END AS payment_status
+FROM payments AS pay
+LEFT JOIN members AS m
+  ON m.member_id = pay.member_id
+ORDER BY pay.paid_date, pay.payment_id;
