@@ -22,8 +22,8 @@ MySQL 5.7 does not support common table expressions, so the project does **not**
 ## Contents
 
 - `sample-data.sql` — six small fictional tables and sample rows. Run this file first.
-- `reports.sql` — eleven numbered reports. Reports 1–5 are the foundation reports, and Reports 6–11 are the advanced examples.
-- `sql-reporting-sample-data.zip` — the original project archive. Use the SQL files in the repository root for the current eleven-report version.
+- `reports.sql` — twelve numbered reports. Reports 1–5 are the foundation reports, and Reports 6–12 are the advanced examples.
+- `sql-reporting-sample-data.zip` — the original project archive. Use the SQL files in the repository root for the current twelve-report version.
 
 ## The sample tables
 
@@ -200,6 +200,12 @@ Name and member ID are extra sort keys. They make tied totals appear in a predic
 A valid payment that is not linked to a registration still counts in this member total. It does not count as coach revenue in Report 10 because there is no registration, program, or coach to connect it to.
 
 **In the sample data:** Alex Sample is first with 125.00. Riley Sample and Taylor Sample are tied at 75.00, followed by Casey Sample and Morgan Sample, tied at 60.00.
+
+### Report 12: Payment status label with `CASE WHEN`
+
+**Question:** What is the simple status of each payment?
+
+**How it works:** `CASE WHEN` checks each payment in order. A missing amount, or an amount of zero or less, gets the label `Check amount`. A payment with no linked registration gets `Check registration`. Other payments get `Recorded`. These labels are only for this fictional sample data.
 
 ## Skills shown
 
