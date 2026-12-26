@@ -1,4 +1,4 @@
--- Twelve SQL/MySQL reporting examples on fictional sample data.
+-- Thirteen SQL/MySQL reporting examples on fictional sample data.
 -- Run sample-data.sql first. Every person, coach, program, email address,
 -- and payment in the sample data is made up.
 --
@@ -6,7 +6,7 @@
 -- subqueries instead of common table expressions and do not use window
 -- functions, because those features were added in MySQL 8.0.
 --
--- Reports 1-5 are the original foundation reports. Reports 6-12 add
+-- Reports 1-5 are the original foundation reports. Reports 6-13 add
 -- conditional counts, a five-table join, a WHERE IN subquery, a combined
 -- data-quality list, revenue by coach, and a top-five report.
 
@@ -411,3 +411,22 @@ FROM payments AS pay
 LEFT JOIN members AS m
   ON m.member_id = pay.member_id
 ORDER BY pay.paid_date, pay.payment_id;
+
+
+-- Report 13: Members with no payment record.
+-- This is a data-quality check on the fictional sample data.
+-- NOT EXISTS looks for a payment for each member. If it finds
+-- no payment, the member stays in the result. Each member can
+-- appear only once, so the list is easy to check.
+SELECT
+  m.member_id,
+  m.full_name,
+  m.email,
+  m.joined_date
+FROM members AS m
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM payments AS pay
+  WHERE pay.member_id = m.member_id
+)
+ORDER BY m.full_name;
