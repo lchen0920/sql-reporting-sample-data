@@ -22,8 +22,8 @@ MySQL 5.7 does not support common table expressions, so the project does **not**
 ## Contents
 
 - `sample-data.sql` — six small fictional tables and sample rows. Run this file first.
-- `reports.sql` — twelve numbered reports. Reports 1–5 are the foundation reports, and Reports 6–12 are the advanced examples.
-- `sql-reporting-sample-data.zip` — the original project archive. Use the SQL files in the repository root for the current twelve-report version.
+- `reports.sql` — thirteen numbered reports. Reports 1–5 are the foundation reports, and Reports 6–13 are the advanced examples.
+- `sql-reporting-sample-data.zip` — the original project archive. Use the SQL files in the repository root for the current thirteen-report version.
 
 ## The sample tables
 
@@ -206,6 +206,12 @@ A valid payment that is not linked to a registration still counts in this member
 **Question:** What is the simple status of each payment?
 
 **How it works:** `CASE WHEN` checks each payment in order. A missing amount, or an amount of zero or less, gets the label `Check amount`. A payment with no linked registration gets `Check registration`. Other payments get `Recorded`. These labels are only for this fictional sample data.
+
+### Report 13: Members with no payment record
+
+**Question:** Which members have no payment row at all?
+
+**How it works:** `NOT EXISTS` checks the `payments` table for each member. If no payment row is found for that member, the member appears in the result. This helps find members who may still need a payment record.
 
 ## Skills shown
 
