@@ -1,4 +1,4 @@
--- Thirteen SQL/MySQL reporting examples on fictional sample data.
+-- Fourteen SQL/MySQL reporting examples on fictional sample data.
 -- Run sample-data.sql first. Every person, coach, program, email address,
 -- and payment in the sample data is made up.
 --
@@ -430,3 +430,19 @@ WHERE NOT EXISTS (
   WHERE pay.member_id = m.member_id
 )
 ORDER BY m.full_name;
+
+
+-- Report 14: Payments in March 2025 using BETWEEN.
+-- BETWEEN keeps payments with a paid_date from 2025-03-01 to
+-- 2025-03-31. Both the first day and the last day are included.
+-- This is a simple way to make a report for one month.
+SELECT
+  pay.payment_id,
+  m.full_name AS member_name,
+  pay.amount,
+  pay.paid_date
+FROM payments AS pay
+LEFT JOIN members AS m
+  ON m.member_id = pay.member_id
+WHERE pay.paid_date BETWEEN '2025-03-01' AND '2025-03-31'
+ORDER BY pay.paid_date, pay.payment_id;
